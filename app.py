@@ -1,3 +1,4 @@
+%%writefile app.py
 import streamlit as st
 import magazyn
 import pandas as pd
@@ -5,13 +6,25 @@ import pandas as pd
 # Ustawienia strony Streamlit
 st.set_page_config(page_title="System Zarządzania Magazynem", layout="centered")
 
-# --- Stylizacja świąteczna: Noc, śnieg i Mikołaj ---
+# --- Stylizacja świąteczna: Noc, śnieg, Mikołaj i wysoki kontrast ---
 swiateczny_html = """
 <style>
-/* Ciemne nocne tło dla całej aplikacji */
+/* Ciemne nocne tło dla całej aplikacji i wysoki kontrast dla czcionek */
 .stApp {
-    background-color: #0d1b2a !important;
-    color: #e0e1dd !important;
+    background-color: #0b132b !important; /* Głębsza noc */
+    color: #ffffff !important;            /* Czysta biel dla maksymalnej czytelności */
+}
+
+/* Dodatkowe wymuszenie kontrastu dla nagłówków i mniejszych tekstów */
+h1, h2, h3, h4, h5, h6, p, label, .stMarkdown {
+    color: #ffffff !important;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); /* Delikatny cień dla lepszej ostrości */
+}
+
+/* Czytelniejsze etykiety pól formularzy */
+.stWidgetFormLabel {
+    color: #ffffff !important;
+    font-weight: bold !important;
 }
 
 /* Efekt padającego śniegu */
@@ -55,7 +68,6 @@ swiateczny_html = """
 </style>
 
 <div class="snow-container">
-    <!-- Wygenerowanie przykładowych płatków śniegu o różnym tempie padania -->
     <div class="flake" style="left: 10%; width: 4px; height: 4px; animation-duration: 10s; animation-delay: 0s;"></div>
     <div class="flake" style="left: 25%; width: 6px; height: 6px; animation-duration: 8s; animation-delay: 2s;"></div>
     <div class="flake" style="left: 40%; width: 3px; height: 3px; animation-duration: 12s; animation-delay: 1s;"></div>
@@ -64,7 +76,6 @@ swiateczny_html = """
     <div class="flake" style="left: 85%; width: 4px; height: 4px; animation-duration: 13s; animation-delay: 4s;"></div>
 </div>
 
-<!-- Animowany Mikołaj na saniach -->
 <div class="santa">🎅🛷🦌🦌</div>
 """
 
@@ -81,7 +92,7 @@ if "towary" not in st.session_state:
 st.write("### ⚡ Szybka korekta stanu towarów")
 if not st.session_state["towary"].empty:
     lista_produktow = st.session_state["towary"]["nazwa"].tolist()
-    
+
     col_prod, col_val, col_add, col_sub = st.columns([3, 2, 2, 2])
     with col_prod:
         wybrany_towar = st.selectbox("Wybierz towar do szybkiej zmiany:", lista_produktow, label_visibility="collapsed")
@@ -138,7 +149,7 @@ st.write("---")
 st.write("### 📋 Aktualny stan asortymentu")
 st.dataframe(st.session_state["towary"], use_container_width=True)
 
-# --- Wykres produktów (wymóg użytkownika) ---
+# --- Wykres produktów ---
 st.write("### 📊 Wykres ilości produktów")
 if not st.session_state["towary"].empty:
     # Przygotowanie danych do wykresu
